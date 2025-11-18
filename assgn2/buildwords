@@ -1,8 +1,24 @@
 #! /bin/bash
+
+# This script extracts words from an HTML file, cleans them up, and sorts them.
+
+# 1. Translate uppercase to lowercase and backticks to apostrophes.
 tr "A-Z\`" "a-z\'" |
+
+# 2. Delete newlines.
 tr -d '\n' |
+
+# 3. Extract table cells.
 grep -o "<td>[^<]*\(<u>[^<]*</u>[^<]*\)*[^<]*</td> *</tr>" |
+
+# 4. Remove HTML tags and trailing spaces.
 sed "s/<[^>]\+>//g;s/ \+$//g" |
+
+# 5. Replace commas and spaces with newlines.
 tr -s ', ' '\n' |
+
+# 6. Filter for words containing only the specified characters.
 grep -o "^[pk'mnwlhaeiou]\+$" |
+
+# 7. Sort the words and remove duplicates.
 sort -u
